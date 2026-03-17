@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.example.shopsmart.models.entities.Cliente;
+import com.example.shopsmart.models.request.ActualizarCliente;
 import com.example.shopsmart.models.request.AgregarCliente;
 import com.example.shopsmart.repositories.ClienteRepository;
 
@@ -39,5 +40,27 @@ public class ClienteService {
         clienteNuevo.setEmail(nuevo.getEmail());
         return clienteRepository.save(clienteNuevo);
     }
+// Método para eliminar un cliente por su ID
 
+    public String eliminarCliente(int id) {
+     if (clienteRepository.existsById(id)) {
+        clienteRepository.deleteById(id);
+        return "Cliente eliminado con éxito."; 
+    }else{
+    throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado ");
+}
+}
+// Método para actualizar un cliente existente
+    public Cliente actualizarCliente(ActualizarCliente actualizar){
+        Cliente cliente = clienteRepository.findById(actualizar.getId()).orElse(null);
+        if (cliente == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado con ID: " );
+        }else{
+            cliente.setId(actualizar.getId());
+            cliente.setNombre(actualizar.getNombre());
+            cliente.setEmail(actualizar.getEmail());
+            return clienteRepository.save(cliente);
+        }
+
+    }
 }
